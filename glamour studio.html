@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour Studio - Premium Salon & Spa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Luxury Color Scheme */
+        :root {
+            --primary: #D4AF37; /* Gold */
+            --secondary: #1A1A1A; /* Dark Charcoal */
+            --accent: #F5E6D3; /* Soft Cream */
+            --text-light: #FFFFFF;
+            --text-dark: #333333;
+            --gray-bg: #F9F9F9;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--secondary);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--text-light);
+            font-size: 16px;
+            display: block;
+            letter-spacing: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .book-btn-nav {
+            background: var(--primary);
+            color: var(--secondary) !important;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding: 0 5%;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            display: block;
+            font-size: 24px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        .btn-primary:hover {
+            background: #C4A030;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--secondary);
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .badge-icon {
+            background: rgba(212, 175, 55, 0.2);
+            padding: 10px;
+            border-radius: 50%;
+            font-size: 20px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 5%;
+            background: var(--gray-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 5%;
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .service-card {
+            background: var(--gray-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .service-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .service-price {
+            font-size: 24px;
+            color: var(--primary);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .service-price span {
+            font-size: 16px;
+            color: #999;
+            font-weight: normal;
+        }
+
+        .service-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--secondary);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .service-btn:hover {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        /* Stylists Section */
+        .stylists {
+            padding: 80px 5%;
+            background: var(--gray-bg);
+        }
+
+        .stylists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .stylist-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stylist-image {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .stylist-card h3 {
+            font-size: 22px;
+            margin: 20px 0 5px;
+            color: var(--secondary);
+        }
+
+        .stylist-card p {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .stylist-social {
+            padding: 0 20px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--gray-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--secondary);
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Booking Section */
+        .booking {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, var(--secondary), #2A2A2A);
+            color: white;
+        }
+
+        .booking-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .booking-content h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .booking-content h2 span {
+            color: var(--primary);
+        }
+
+        .booking-content p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .booking-features {
+            list-style: none;
+        }
+
+        .booking-features li {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .booking-features li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .booking-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            color: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .booking-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .booking-submit:hover {
+            background: #C4A030;
+            transform: translateY(-2px);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 5%;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .testimonial-card {
+            background: var(--gray-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .testimonial-rating {
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: 60px 5% 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-section p {
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .trust-badges {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: auto;
+                padding: 60px 5%;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .features-grid,
+            .services-grid,
+            .stylists-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            GLAMOUR
+            <span>STUDIO</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#stylists">Stylists</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+            <a href="#book" class="book-btn-nav">Book Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>
+                <span>WELCOME TO LUXURY</span>
+                Where Beauty Meets Excellence
+            </h1>
+            <p>Experience premium salon services in a relaxing atmosphere. Our expert stylists are dedicated to making you look and feel your absolute best.</p>
+            
+            <div class="hero-buttons">
+                <a href="#book" class="btn btn-primary">Book Appointment</a>
+                <a href="#services" class="btn btn-secondary">Our Services</a>
+            </div>
+
+            <div class="trust-badges">
+                <div class="badge">
+                    <span class="badge-icon">⭐</span>
+                    <span>500+ 5-Star Reviews</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">✅</span>
+                    <span>Certified Stylists</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">💎</span>
+                    <span>Premium Products</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-title">
+            <h2>Why Choose Us</h2>
+            <p>Experience the difference at Glamour Studio</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💇‍♀️</div>
+                <h3>Expert Stylists</h3>
+                <p>Our team consists of certified professionals with years of experience in the industry.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Premium Products</h3>
+                <p>We use only high-quality, professional-grade products for all our services.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Satisfaction Guaranteed</h3>
+                <p>Your satisfaction is our top priority. We're not happy until you're happy.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💆‍♀️</div>
+                <h3>Relaxing Atmosphere</h3>
+                <p>Enjoy a spa-like experience in our modern, comfortable salon.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>Our Premium Services</h2>
+            <p>Luxurious treatments tailored to your needs</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="service-content">
+                    <h3>Hair Styling & Color</h3>
+                    <p>Professional cuts, styling, and color services by expert stylists</p>
+                    <div class="service-price">$65+ <span>starting at</span></div>
+                    <a href="#" class="service-btn">Book Now</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="service-content">
+                    <h3>Facial & Skin Care</h3>
+                    <p>Rejuvenating facials and skin treatments for a glowing complexion</p>
+                    <div class="service-price">$80+ <span>starting at</span></div>
+                    <a href="#" class="service-btn">Book Now</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="service-content">
+                    <h3>Manicure & Pedicure</h3>
+                    <p>Luxurious nail care with premium products and designs</p>
+                    <div class="service-price">$45+ <span>starting at</span></div>
+                    <a href="#" class="service-btn">Book Now</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1559054663-e8f23213f3fc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="service-content">
+                    <h3>Bridal Makeup</h3>
+                    <p>Complete bridal packages for your special day</p>
+                    <div class="service-price">$150+ <span>starting at</span></div>
+                    <a href="#" class="service-btn">Book Now</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="service-content">
+                    <h3>Massage Therapy</h3>
+                    <p>Relaxing massages to relieve stress and tension</p>
+                    <div class="service-price">$70+ <span>starting at</span></div>
+                    <a href="#" class="service-btn">Book Now</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="service-content">
+                    <h3>Waxing & Threading</h3>
+                    <p>Gentle and precise hair removal services</p>
+                    <div class="service-price">$25+ <span>starting at</span></div>
+                    <a href="#" class="service-btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Stylists Section -->
+<section class="stylists" id="stylists">
+
+    <div class="section-title">
+        <h2>Meet Our Expert Stylists</h2>
+        <p>Talented professionals dedicated to your beauty</p>
+    </div>
+
+    <div class="stylists-grid">
+
+        <div class="stylist-card">
+            <div class="stylist-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+            <h3>Michael Chen</h3>
+            <p>Color Specialist</p>
+            <div class="stylist-social">
+                <a href="#" class="social-icon">📷</a>
+                <a href="#" class="social-icon">📘</a>
+                <a href="#" class="social-icon">📌</a>
+            </div>
+        </div>
+
+        <div class="stylist-card">
+            <div class="stylist-image" style="background-image: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+            <h3>Emily Rodriguez</h3>
+            <p>Skincare Expert</p>
+            <div class="stylist-social">
+                <a href="#" class="social-icon">📷</a>
+                <a href="#" class="social-icon">📘</a>
+                <a href="#" class="social-icon">📌</a>
+            </div>
+        </div>
+
+        <div class="stylist-card">
+            <div class="stylist-image" style="background-image: url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+            <h3>David Kim</h3>
+            <p>Nail Artist</p>
+            <div class="stylist-social">
+                <a href="#" class="social-icon">📷</a>
+                <a href="#" class="social-icon">📘</a>
+                <a href="#" class="social-icon">📌</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+    <!-- Booking Section -->
+    <section class="booking" id="book">
+        <div class="booking-container">
+            <div class="booking-content">
+                <h2>Ready to <span>Transform</span> Your Look?</h2>
+                <p>Book your appointment today and experience luxury salon services at their finest. Our expert team is ready to help you achieve the look you've always wanted.</p>
+                
+                <ul class="booking-features">
+                    <li>Instant confirmation</li>
+                    <li>Flexible rescheduling</li>
+                    <li>Free consultation</li>
+                    <li>Premium products included</li>
+                </ul>
+            </div>
+
+            <div class="booking-form">
+                <h3 style="margin-bottom: 20px; color: var(--secondary);">Book Your Appointment</h3>
+                <form>
+                    <div class="form-group">
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <select required>
+                            <option value="">Select Service</option>
+                            <option>Hair Styling & Color</option>
+                            <option>Facial & Skin Care</option>
+                            <option>Manicure & Pedicure</option>
+                            <option>Bridal Makeup</option>
+                            <option>Massage Therapy</option>
+                            <option>Waxing & Threading</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select required>
+                            <option value="">Select Stylist</option>
+                            <option>Sarah Johnson</option>
+                            <option>Michael Chen</option>
+                            <option>Emily Rodriguez</option>
+                            <option>David Kim</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="time" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Special Requests (Optional)"></textarea>
+                    </div>
+                    <button type="submit" class="booking-submit">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-title">
+            <h2>What Our Clients Say</h2>
+            <p>Real experiences from our valued clients</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Best salon experience ever! Sarah did an amazing job with my hair color. The atmosphere is so relaxing and the staff is incredibly professional."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JD</div>
+                    <div class="author-info">
+                        <h4>Jessica Davis</h4>
+                        <p>Regular Client</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"I've been coming here for years and I'm never disappointed. The attention to detail and quality of service is unmatched. Highly recommended!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MT</div>
+                    <div class="author-info">
+                        <h4>Michelle Thompson</h4>
+                        <p>Loyal Client</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"The bridal makeup package was perfect for my wedding day! The team made me feel like a princess. Thank you so much!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AW</div>
+                    <div class="author-info">
+                        <h4>Amanda Wilson</h4>
+                        <p>Bride</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Glamour Studio</h3>
+                <p>Experience luxury and excellence in every service. Your beauty is our passion.</p>
+                <div class="social-links">
+                    <a href="#">📷</a>
+                    <a href="#">📘</a>
+                    <a href="#">📌</a>
+                    <a href="#">🐦</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#stylists">Stylists</a></li>
+                    <li><a href="#book">Book Now</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Hair Styling</a></li>
+                    <li><a href="#">Facial Treatments</a></li>
+                    <li><a href="#">Manicure & Pedicure</a></li>
+                    <li><a href="#">Bridal Makeup</a></li>
+                    <li><a href="#">Massage Therapy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📍 123 Beauty Lane, Style City</p>
+                <p>📞 (555) 123-4567</p>
+                <p>✉️ info@glamourstudio.com</p>
+                <p>🕒 Mon-Sat: 9AM - 8PM</p>
+                <p>🕒 Sun: 10AM - 5PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Glamour Studio. All rights reserved. | Designed for beauty & elegance</p>
+        </div>
+    </footer>
+</body>
+</html>
