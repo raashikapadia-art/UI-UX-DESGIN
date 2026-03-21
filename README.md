@@ -44,4 +44,3 @@ Deploy using GitHub Pages
  Author
 
 Raashi Kapadia
-Second Year IT Student
